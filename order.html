@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Order Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      padding: 20px;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    .form-section {
+      margin-top: 20px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .success-message {
+      display: none;
+      background-color: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>🍕 Food Order Form</h2>
+    <form id="foodOrderForm" onsubmit="return showSuccessMessage(event)">
+      
+      <!-- Customer Info -->
+      <div class="form-section">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="contact">Contact Number:</label>
+        <input type="tel" id="contact" name="contact" required>
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email">
+      </div>
+
+      <!-- Food Selection -->
+      <div class="form-section">
+        <label for="category">Food Category:</label>
+        <select id="category" name="category" required>
+          <option value="">-- Select Category --</option>
+          <option value="appetizer">Appetizer</option>
+          <option value="main_course">Main Course</option>
+          <option value="dessert">Dessert</option>
+          <option value="beverage">Beverage</option>
+        </select>
+
+        <label for="item">Select Food Item:</label>
+        <select id="item" name="item" required>
+          <option value="">-- Select Item --</option>
+          <option value="spring_rolls">Spring Rolls</option>
+          <option value="pizza">Pizza</option>
+          <option value="burger">Burger</option>
+          <option value="pasta">Pasta</option>
+          <option value="ice_cream">Ice Cream</option>
+          <option value="cake">Cake</option>
+          <option value="juice">Juice</option>
+          <option value="coffee">Coffee</option>
+        </select>
+
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+      </div>
+
+      <!-- Delivery Options -->
+      <div class="form-section">
+        <label for="delivery">Delivery Option:</label>
+        <select id="delivery" name="delivery" required>
+          <option value="">-- Select --</option>
+          <option value="pickup">Pickup</option>
+          <option value="home_delivery">Home Delivery</option>
+        </select>
+
+        <label for="address">Delivery Address (if applicable):</label>
+        <textarea id="address" name="address" rows="3"></textarea>
+      </div>
+
+      <!-- Special Instructions -->
+      <div class="form-section">
+        <label for="instructions">Special Instructions:</label>
+        <textarea id="instructions" name="instructions" rows="3" placeholder="E.g. No onions, extra cheese..."></textarea>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit">Submit Order</button>
+    </form>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message">
+      Your order has been successfully placed! 🍽️
+    </div>
+  </div>
+
+  <script>
+    function showSuccessMessage(event) {
+      event.preventDefault(); // Prevent the form from submitting normally
+
+      // Hide the form and display the success message
+      document.getElementById("foodOrderForm").style.display = 'none';
+      document.getElementById("successMessage").style.display = 'block';
+      
+      return false; // Keeps the page from refreshing
+    }
+  </script>
+
+</body>
+</html>
